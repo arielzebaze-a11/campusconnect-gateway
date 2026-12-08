@@ -15,6 +15,8 @@ eureka:
 spring:
   cloud:
     gateway:
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin, RETAIN_FIRST
       globalcors:
         cors-configurations:
           '[/**]':
@@ -38,7 +40,7 @@ spring:
           predicates:
             - Path=/api/students/**, /students/**
         - id: course-service
-          uri: ${COURSE_SERVICE_URL:https://campusconnect-course-service.onrender.com}
+          uri: ${COURSE_SERVICE_URL:https://campusconnect-course-service-uyhh.onrender.com}
           predicates:
             - Path=/api/v1/courses/**, /api/courses/**, /courses/**
         - id: enrollment-service
