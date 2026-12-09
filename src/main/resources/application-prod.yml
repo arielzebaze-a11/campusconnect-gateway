@@ -47,3 +47,7 @@ spring:
           uri: ${ENROLLMENT_SERVICE_URL:https://campusconnect-enrollment-service.onrender.com}
           predicates:
             - Path=/api/enrollments/**, /enrollments/**
+        - id: library-service
+          uri: ${LIBRARY_SERVICE_URL:https://campusconnect-library-service.onrender.com}
+          predicates:
+            - Path=/api/library/**, /library/**
